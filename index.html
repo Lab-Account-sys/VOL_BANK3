@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vol Bank - Online Banking</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="loginScreen" class="login-screen">
+      <div class="login-card">
+        <h1>Vol Bank</h1>
+        <p class="login-subtitle">Sign in to your VOLs account</p>
+        <form id="loginForm" class="form">
+          <label>
+            User ID
+            <input id="loginUserId" type="text" required />
+          </label>
+          <label>
+            Password
+            <input id="loginPassword" type="password" required />
+          </label>
+          <button class="primary-btn" type="submit">Sign in</button>
+          <p id="loginError" class="error-text"></p>
+        </form>
+      </div>
+    </div>
+
+    <div id="appShell" class="app-shell hidden">
+      <header class="top-bar">
+        <div class="brand">
+          <svg class="logo-mark" viewBox="0 0 64 80" aria-hidden="true">
+            <path d="M8 6h48v38c0 16-10.5 26-24 30C20.5 70 8 60 8 44Z" />
+            <rect x="18" y="14" width="28" height="3" rx="1.5" />
+            <rect x="18" y="20" width="28" height="3" rx="1.5" />
+            <polygon points="32,56 20,32 44,32" />
+          </svg>
+          <div class="brand-text">
+            <span class="brand-line">Republic of Volenia</span>
+            <span class="brand-line">National Bank</span>
+          </div>
+        </div>
+        <nav class="top-nav">
+          <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+          <button class="nav-btn" data-section="payments">Payments</button>
+          <button class="nav-btn" data-section="settings">Settings</button>
+          <button class="nav-btn hidden" data-section="admin" id="adminNav">Admin</button>
+        </nav>
+      <div class="user-area">
+        <span class="user-name" id="userName">Loading...</span>
+        <button class="secondary-btn" id="logoutBtn" type="button">Log out</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="dashboard" class="page-section visible">
+        <div class="grid grid-2">
+          <section class="card">
+            <h2>Accounts</h2>
+            <div id="accountsList" class="accounts"></div>
+          </section>
+
+          <section class="card">
+            <h2>Quick Transfer between accounts (VOL)</h2>
+            <form id="transferForm" class="form">
+              <label>
+                From account
+                <select id="fromAccount" required></select>
+              </label>
+              <label>
+                To account
+                <select id="toAccount" required></select>
+              </label>
+              <label>
+                Amount in VOLs
+                <input id="amount" type="number" min="1" step="1" required />
+              </label>
+              <button class="primary-btn" type="submit">Send Vols</button>
+              <p class="form-hint">This is a demo only. No real money is moved.</p>
+            </form>
+          </section>
+
+          <section class="card">
+            <h2>Send VOLs to another user</h2>
+            <p class="form-hint">This uses your personal VOL balance, not bank accounts.</p>
+            <p class="form-hint">Your VOLs: <strong id="userVolBalance">0</strong></p>
+            <form id="userSendForm" class="form">
+              <label>
+                To user
+                <select id="userSendTo" required></select>
+              </label>
+              <label>
+                Amount (VOLs)
+                <input id="userSendAmount" type="number" min="1" step="1" required />
+              </label>
+              <button class="secondary-btn" type="submit">Send VOLs</button>
+            </form>
+          </section>
+        </div>
+
+        <section class="card full-width">
+          <div class="flex-between">
+            <h2>Recent activity</h2>
+            <span class="pill" id="activityFilter">All accounts</span>
+          </div>
+          <table class="transactions">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Account</th>
+                <th class="align-right">Amount (VOL)</th>
+                <th class="align-right">Balance (VOL)</th>
+              </tr>
+            </thead>
+            <tbody id="transactionsBody"></tbody>
+          </table>
+        </section>
+      </section>
+
+      <section id="payments" class="page-section">
+        <section class="card full-width">
+          <h2>Scheduled payments</h2>
+          <p>No scheduled payments yet. Use Quick Transfer on the dashboard to simulate moving VOLs.</p>
+        </section>
+      </section>
+
+      <section id="settings" class="page-section">
+        <section class="card full-width">
+          <h2>Profile & Security</h2>
+          <p>This is just a front-end demo. In a real banking app, this is where you would manage your sign-in, security, and contact details.</p>
+        </section>
+      </section>
+
+      <section id="admin" class="page-section">
+        <section class="card full-width">
+          <h2>Admin panel &mdash; add VOLs</h2>
+          <p class="form-hint">Admin can credit VOLs to any account. This is demo data only.</p>
+          <form id="adminForm" class="form">
+            <label>
+              Account
+              <select id="adminAccount" required></select>
+            </label>
+            <label>
+              Amount to add (VOLs)
+              <input id="adminAmount" type="number" min="1" step="1" required />
+            </label>
+            <button class="primary-btn" type="submit">Add VOLs</button>
+          </form>
+
+          <h3 style="margin-top:22px;margin-bottom:8px;font-size:14px;">Create user account</h3>
+          <form id="createUserForm" class="form">
+            <label>
+              User ID
+              <input id="newUserId" type="text" autocomplete="off" required />
+            </label>
+            <label>
+              Password
+              <input id="newUserPassword" type="password" required />
+            </label>
+            <label>
+              Display name
+              <input id="newUserName" type="text" autocomplete="off" required />
+            </label>
+            <button class="secondary-btn" type="submit">Create user</button>
+            <p class="form-hint">New users can sign in from the login screen with this ID and password.</p>
+          </form>
+
+          <h3 style="margin-top:18px;margin-bottom:8px;font-size:14px;">All users</h3>
+          <table class="transactions">
+            <thead>
+              <tr>
+                <th>User ID</th>
+                <th>Name</th>
+                <th class="align-right">VOLs balance</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersBody"></tbody>
+          </table>
+
+          <h3 style="margin-top:18px;margin-bottom:8px;font-size:14px;">Transfer between users</h3>
+          <form id="userTransferForm" class="form">
+            <label>
+              From user
+              <select id="userTransferFrom" required></select>
+            </label>
+            <label>
+              To user
+              <select id="userTransferTo" required></select>
+            </label>
+            <label>
+              Amount (VOLs)
+              <input id="userTransferAmount" type="number" min="1" step="1" required />
+            </label>
+            <button class="secondary-btn" type="submit">Transfer VOLs</button>
+            <p class="form-hint">Moves VOLs between user balances. Does not touch bank accounts.</p>
+          </form>
+
+          <h3 style="margin-top:22px;margin-bottom:8px;font-size:14px;">Open new account</h3>
+          <form id="createAccountForm" class="form">
+            <label>
+              Account type
+              <select id="newAccountType" required>
+                <option value="Checking">Checking</option>
+                <option value="Savings">Savings</option>
+              </select>
+            </label>
+            <label>
+              Account name
+              <input id="newAccountName" type="text" autocomplete="off" required />
+            </label>
+            <label>
+              Last 4 digits (optional)
+              <input id="newAccountLast4" type="text" maxlength="4" pattern="\d*" autocomplete="off" />
+            </label>
+            <label>
+              Starting balance (VOLs)
+              <input id="newAccountBalance" type="number" min="0" step="1" value="0" required />
+            </label>
+            <button class="secondary-btn" type="submit">Create account</button>
+            <p class="form-hint">New accounts appear in Dashboard, transfers and admin tools.</p>
+          </form>
+
+          <h3 style="margin-top:18px;margin-bottom:8px;font-size:14px;">All accounts</h3>
+          <table class="transactions">
+            <thead>
+              <tr>
+                <th>Account</th>
+                <th>Type</th>
+                <th>Last 4</th>
+                <th class="align-right">Balance (VOL)</th>
+              </tr>
+            </thead>
+            <tbody id="adminAccountsBody"></tbody>
+          </table>
+
+          <h3 style="margin-top:18px;margin-bottom:8px;font-size:14px;">Account transactions</h3>
+          <div class="flex-between" style="margin-bottom:4px;">
+            <label class="form-hint">
+              Filter by account
+              <select id="adminTxAccountFilter"></select>
+            </label>
+          </div>
+          <table class="transactions">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Account</th>
+                <th class="align-right">Amount (VOL)</th>
+                <th class="align-right">Balance (VOL)</th>
+              </tr>
+            </thead>
+            <tbody id="adminTransactionsBody"></tbody>
+          </table>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <footer class="footer">
+      <p>Vol Bank demo &mdash; balances are displayed in <strong>VOLs</strong>, not dollars. For learning and testing only.</p>
+    </footer>
+
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
